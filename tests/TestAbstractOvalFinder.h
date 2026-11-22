@@ -23,7 +23,7 @@ void testBasicAbstractOvalFinderSpecificOrder() {
 
 template <int order>
 void testOrderlyAbstractOvalFinderSpecificOrder() {
-    testAbstractOvalFinderSpecificOrder<order>([]{ return orderlyAbstractOvalFinder<order>(std::nullopt); });
+    testAbstractOvalFinderSpecificOrder<order>([]{ return OAOF_V1::orderlyAbstractOvalFinder<order>(std::nullopt); });
 }
 
 void TestSmallOrders();

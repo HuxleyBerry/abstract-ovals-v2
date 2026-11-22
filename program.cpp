@@ -1,5 +1,6 @@
 //#include "BasicAbstractOvalFinder.h"
-#include "orderly-abstract-oval-finders/OrderlyAbstractOvalFinder_V1.h"
+//#include "orderly-abstract-oval-finders/OrderlyAbstractOvalFinder_V1.h"
+#include "orderly-abstract-oval-finders/OrderlyAbstractOvalFinder_V2.h"
 #include <cstdlib>
 
 int main(int argc, char** argv) {
@@ -15,5 +16,5 @@ int main(int argc, char** argv) {
         std::exit(1);
     }
     //printAllAbstractOvalsWithIsomorphsRemoved(order);
-    printAllAbstractOvalsFoundFromOrderlyAlgorithm(order);
+    OAOF_V2::printAllAbstractOvalsOfOrder(order);
 }

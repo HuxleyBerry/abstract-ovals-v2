@@ -51,29 +51,13 @@ std::pair<std::vector<NodeType>, std::map<size_t, size_t>> makeLinkStructure(con
 extern template std::pair<std::vector<Node>, std::map<size_t, size_t>> makeLinkStructure(const std::vector<std::vector<int>>& data, int itemCount);
 extern template std::pair<std::vector<ENode>, std::map<size_t, size_t>> makeLinkStructure(const std::vector<std::vector<int>>& data, int itemCount);
 
-template <typename NodeType>
-void hideOption(std::vector<NodeType>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
+void hideOption(std::vector<Node>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
 
-extern template void hideOption(std::vector<Node>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
-extern template void hideOption(std::vector<ENode>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
+void unhideOption(std::vector<Node>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
 
-template <typename NodeType>
-void unhideOption(std::vector<NodeType>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
+void cover(std::vector<Node>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
 
-extern template void unhideOption(std::vector<Node>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
-extern template void unhideOption(std::vector<ENode>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
-
-template <typename NodeType>
-void cover(std::vector<NodeType>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
-
-extern template void cover(std::vector<Node>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
-extern template void cover(std::vector<ENode>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
-
-template <typename NodeType>
-void uncover(std::vector<NodeType>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
-
-extern template void uncover(std::vector<Node>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
-extern template void uncover(std::vector<ENode>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
+void uncover(std::vector<Node>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
 
 template <typename NodeType>
 std::string nodeToString(const NodeType& node);

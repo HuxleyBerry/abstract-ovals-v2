@@ -87,8 +87,7 @@ std::pair<std::vector<NodeType>, std::map<size_t, size_t>> makeLinkStructure(con
 template std::pair<std::vector<Node>, std::map<size_t, size_t>> makeLinkStructure(const std::vector<std::vector<int>>& data, int itemCount);
 template std::pair<std::vector<ENode>, std::map<size_t, size_t>> makeLinkStructure(const std::vector<std::vector<int>>& data, int itemCount);
 
-template <typename NodeType>
-void hideOption(std::vector<NodeType>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide) {
+void hideOption(std::vector<Node>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide) {
     size_t currentIndex = indexForNormalNode + 1;
     while (currentIndex != indexForNormalNode) {
         if (nodes[currentIndex].type == 1) { // option node
@@ -108,11 +107,7 @@ void hideOption(std::vector<NodeType>& nodes, size_t indexForNormalNode, size_t 
     }
 }
 
-template void hideOption(std::vector<Node>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
-template void hideOption(std::vector<ENode>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
-
-template <typename NodeType>
-void unhideOption(std::vector<NodeType>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide) {
+void unhideOption(std::vector<Node>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide) {
     size_t currentIndex = indexForNormalNode - 1;
     while (currentIndex != indexForNormalNode) {
         if (nodes[currentIndex].type == 1) { // option node
@@ -130,11 +125,7 @@ void unhideOption(std::vector<NodeType>& nodes, size_t indexForNormalNode, size_
     }
 }
 
-template void unhideOption(std::vector<Node>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
-template void unhideOption(std::vector<ENode>& nodes, size_t indexForNormalNode, size_t optionNodeToNotHide);
-
-template <typename NodeType>
-void cover(std::vector<NodeType>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide) {
+void cover(std::vector<Node>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide) {
     size_t currentIndex = nodes[indexForItemNode].D;
     while (currentIndex != indexForItemNode) {
         hideOption(nodes, currentIndex, optionNodeToNotHide);
@@ -144,11 +135,7 @@ void cover(std::vector<NodeType>& nodes, size_t indexForItemNode, size_t optionN
     nodes[nodes[indexForItemNode].R].L = nodes[indexForItemNode].L;
 }
 
-template void cover(std::vector<Node>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
-template void cover(std::vector<ENode>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
-
-template <typename NodeType>
-void uncover(std::vector<NodeType>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide) {
+void uncover(std::vector<Node>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide) {
     nodes[nodes[indexForItemNode].L].R = indexForItemNode;
     nodes[nodes[indexForItemNode].R].L = indexForItemNode;
     size_t currentIndex = nodes[indexForItemNode].U;
@@ -157,9 +144,6 @@ void uncover(std::vector<NodeType>& nodes, size_t indexForItemNode, size_t optio
         currentIndex = nodes[currentIndex].U;
     }
 }
-
-template void uncover(std::vector<Node>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
-template void uncover(std::vector<ENode>& nodes, size_t indexForItemNode, size_t optionNodeToNotHide);
 
 template <typename NodeType>
 std::string nodeToString(const NodeType& node) {

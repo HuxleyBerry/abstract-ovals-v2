@@ -2,11 +2,7 @@
 #define MINIMAL_IMAGE_CACHE_H
 
 #include <vector>
-#include <array>
-#include <utility>
-#include <cstdint>
 #include <optional>
-#include <algorithm>
 #include "../SymmetricGroupElement.h"
 #include "../orderly/MinimalImageUtils.h"
 
