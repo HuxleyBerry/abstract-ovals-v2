@@ -111,7 +111,7 @@ namespace OAOF_V1 {
         ::printAllAbstractOvals<N>([&](){ return orderlyAbstractOvalFinderNoIsomorphs<N>(orderlyUpTo); });
     }
 
-    void printAllAbstractOvalsOfOrder(int order);
+    void printAllAbstractOvalsOfOrder(int order, bool shouldUseHybrid);
 
 }
 

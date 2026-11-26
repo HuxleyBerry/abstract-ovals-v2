@@ -1,8 +1,9 @@
 #include "OrderlyAbstractOvalFinder_V1.h"
+#include <optional>
 
 namespace OAOF_V1 {
 
-    void printAllAbstractOvalsOfOrder(int order) {
+    void printAllAbstractOvalsOfOrder(int order, bool shouldUseHybrid) {
         if (order < 2 || order > 10) {
             std::cerr << "Order " << order << " is not supported\n";
         } else {
@@ -26,10 +27,10 @@ namespace OAOF_V1 {
                 printAllAbstractOvals<7>();
                 break;
             case 8:
-                printAllAbstractOvals<8>(6);
+                printAllAbstractOvals<8>(shouldUseHybrid ? std::optional(6) : std::nullopt);
                 break;
             case 9:
-                printAllAbstractOvals<9>(8);
+                printAllAbstractOvals<9>(shouldUseHybrid ? std::optional(8) : std::nullopt);
                 break;
             case 10:
                 printAllAbstractOvals<10>();
