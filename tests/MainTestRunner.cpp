@@ -9,8 +9,13 @@
 
 #define RunTestSuite(SuiteName) { SuiteName s = SuiteName(); runTestSuite(s, #SuiteName); }
 
+namespace {
+    constexpr const char* greenSequence = "\033[32m";
+    constexpr const char* clearSequence = "\033[0m";
+}
+
 void runTestSuite(TestSuite& suite, const char* name) {
-    std::cout << "Running " << std::string(name) << " Test Suite\n";
+    std::cout << greenSequence << "Running " << std::string(name) << " Test Suite" << clearSequence << "\n";
     suite.runAllTests();
 }
 

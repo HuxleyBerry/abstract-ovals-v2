@@ -147,4 +147,16 @@ bool isPermutationSetLexicographicallyLess(const std::vector<SymmetricGroupEleme
     return left.size() < right.size();
 }
 
+// Works by sorting the permutation sets and then comparing element wise.
+// TODO: consider improving by using a hash function-backed set.
+template <size_t N>
+bool arePermutationSetsEqual(const std::vector<SymmetricGroupElement<N>>& left, const std::vector<SymmetricGroupElement<N>>& right) {
+    if (left.size() != right.size()) return false;
+    std::vector<SymmetricGroupElement<N>> leftCopy = left;
+    std::vector<SymmetricGroupElement<N>> rightCopy = right;
+    std::sort(leftCopy.begin(), leftCopy.end());
+    std::sort(rightCopy.begin(), rightCopy.end());
+    return leftCopy == rightCopy;
+}
+
 #endif

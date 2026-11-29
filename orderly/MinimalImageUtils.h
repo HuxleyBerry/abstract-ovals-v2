@@ -80,6 +80,68 @@ std::vector<SymmetricGroupElement<N>> getInvolutionStabilizer(const SymmetricGro
 }
 
 template <size_t N>
+std::array<size_t, N> makeArrayForTranspositionFromPair(const std::pair<int,int>& pair) {
+    std::array<size_t, N> perm;
+    for (int i = 0; i < N; ++i) {
+        if (i == pair.first) {
+            perm[i] = pair.second;
+        } else if (i == pair.second) {
+            perm[i] = pair.first;
+        } else {
+            perm[i] = i;
+        }
+    }
+    return perm;
+}
+
+// assumes involution has either zero, one, or two fixed points
+template <size_t N>
+std::vector<SymmetricGroupElement<N>> getGeneratorsOfInvolutionStabilizer(const SymmetricGroupElement<N>& inv) {
+    std::vector<SymmetricGroupElement<N>> generators;
+    const InvolutionStructure structure = getInvolutionStructure(inv.getInternalArray());
+    for (const std::pair<int,int>& pair: structure.pairs) {
+        generators.emplace_back(makeArrayForTranspositionFromPair<N>(pair));
+    }
+    if (structure.fixedPoints.first != -1 && structure.fixedPoints.second != -1) {
+        generators.emplace_back(makeArrayForTranspositionFromPair<N>(std::pair(structure.fixedPoints.first, structure.fixedPoints.second)));
+    }
+    if (structure.pairs.size() > 1) {
+        std::array<size_t, N> perm;
+        for (int i = 0; i < N; ++i) {
+            if (i == structure.pairs[0].first) {
+                perm[i] = structure.pairs[1].first;
+            } else if (i == structure.pairs[1].first) {
+                perm[i] = structure.pairs[0].first;
+            } else if (i == structure.pairs[0].second) {
+                perm[i] = structure.pairs[1].second;
+            } else if (i == structure.pairs[1].second) {
+                perm[i] = structure.pairs[0].second;
+            }else {
+                perm[i] = i;
+            }
+        }
+        generators.emplace_back(perm);
+    }
+    if (structure.pairs.size() > 2) {
+        std::array<size_t, N> perm;
+        for (int i = 0; i < structure.pairs.size(); ++i) {
+            const std::pair<int,int>& pair = structure.pairs[i];
+            const std::pair<int,int>& nextPair = structure.pairs[(i+1)%(structure.pairs.size())];
+            perm[pair.first] = nextPair.first;
+            perm[pair.second] = nextPair.second;
+        }
+        if (structure.fixedPoints.first != -1) {
+            perm[structure.fixedPoints.first] = structure.fixedPoints.first;
+        }
+        if (structure.fixedPoints.second != -1) {
+            perm[structure.fixedPoints.second] = structure.fixedPoints.second;
+        }
+        generators.emplace_back(perm);
+    }
+    return generators;
+}
+
+template <size_t N>
 std::vector<SymmetricGroupElement<N>> getInvolutionStabilizerGivenGroup(const SymmetricGroupElement<N>& inv, const std::vector<SymmetricGroupElement<N>>& listOfAllGroupElements) {
     std::vector<SymmetricGroupElement<N>> stab;
     for (const SymmetricGroupElement<N>& el : listOfAllGroupElements) {

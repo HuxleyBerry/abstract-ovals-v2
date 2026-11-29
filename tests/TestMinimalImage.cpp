@@ -51,7 +51,6 @@ void assertPairListsEqual(const std::vector<std::pair<int,int>>& m1, const std::
     }
 }
 
-
 void TestPermutationFinder() {
     std::vector<std::vector<size_t>> allPerms = getAllPermutations(5);
     if (allPerms.size() != 120) {
@@ -191,4 +190,30 @@ void TestIsMinimalCheckOfinvolutionSetMatchesNaiveAlgorithmResult() {
             throw TestException("Expected to get a minimum of " + listOfPermutationsToString(minimumAccordingToNaiveAlgorithm) + ".\n Instead got " + listOfPermutationsToString(foundToBeMinimal[0]));
         }
     }
+}
+
+void TestGetInvolutionStabiliserGenerators() {
+    SymmetricGroupElement inv1 = SymmetricGroupElement<6>("(0,1)(2,3)(4,5)");
+    SymmetricGroupElement inv2 = SymmetricGroupElement<11>("(0,1)(2,3)(4,5)(6,7)(8,9)");
+
+    std::vector<SymmetricGroupElement<6>> expectedGen1 = { SymmetricGroupElement<6>("(0,1)"), 
+                                                           SymmetricGroupElement<6>("(2,3)"),
+                                                           SymmetricGroupElement<6>("(4,5)"),
+                                                           SymmetricGroupElement<6>("(3,1)(0,2)"),
+                                                           SymmetricGroupElement<6>("(2,4,0)(1,3,5)")};
+
+    std::vector<SymmetricGroupElement<6>> gen1 = getGeneratorsOfInvolutionStabilizer(inv1);
+    for (auto& el : gen1) {
+        assertStabilizerMembership(el, inv1);
+    }
+    assertListOfPermutationsEqual(gen1, expectedGen1);
+
+    std::vector<SymmetricGroupElement<11>> gen2 = getGeneratorsOfInvolutionStabilizer(inv2);
+    for (auto& el : gen2) {
+        assertStabilizerMembership(el, inv2);
+    }
+}
+
+void TestGetInvolutionStabiliserGeneratorsGeneratesCorrectSet() {
+
 }

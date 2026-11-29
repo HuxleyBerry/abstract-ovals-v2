@@ -8,6 +8,8 @@ void TestGetInvolutionStabiliser();
 void TestIsMinimalCheckOfinvolutionSetBasicExamples();
 void TestIsMinimalCheckOfinvolutionSetMediumExamples();
 void TestIsMinimalCheckOfinvolutionSetMatchesNaiveAlgorithmResult();
+void TestGetInvolutionStabiliserGenerators();
+void TestGetInvolutionStabiliserGeneratorsGeneratesCorrectSet();
 
 class TestMinimalImage : public TestSuite {
 public:
@@ -20,5 +22,7 @@ public:
         AddToTestSuite(TestIsMinimalCheckOfinvolutionSetBasicExamples);
         AddToTestSuite(TestIsMinimalCheckOfinvolutionSetMediumExamples);
         AddToTestSuite(TestIsMinimalCheckOfinvolutionSetMatchesNaiveAlgorithmResult);
+        AddToTestSuite(TestGetInvolutionStabiliserGenerators);
+        AddToTestSuite(TestGetInvolutionStabiliserGeneratorsGeneratesCorrectSet);
     }
 };

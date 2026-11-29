@@ -2,6 +2,7 @@
 #define SYMMETRIC_GROUP_TEST_UTILS_H
 
 #include "../SymmetricGroupElement.h"
+#include "../SymmetricGroupUtils.h"
 #include <vector>
 #include <string>
 
@@ -20,6 +21,13 @@ void assertStabilizerValidity(const SymmetricGroupElement<N>& element, std::vect
             throw TestException(perm.toString() + " does not commute with " + element.toString() + ".");
             break;
         }
+    }
+}
+
+template <size_t N>
+void assertStabilizerMembership(const SymmetricGroupElement<N>& stabilizer, const SymmetricGroupElement<N>& stabilizee) {
+    if (stabilizer * stabilizee != stabilizee * stabilizer) {
+        throw TestException(stabilizer.toString() + " does not commute with " + stabilizee.toString() + ".");
     }
 }
 
@@ -43,6 +51,13 @@ void assertPermutationSetIsOrdered(const std::vector<SymmetricGroupElement<N>>& 
         if (perms[i] >= perms[i+1]) {
             throw TestException("Permutation set is not ordered. Element " + std::to_string(i) + " -- " + perms[i].toString() + " >= Element " + std::to_string(i+1) + " -- " + perms[i+1].toString());
         }
+    }
+}
+
+template <size_t N>
+void assertListOfPermutationsEqual(const std::vector<SymmetricGroupElement<N>>& left, const std::vector<SymmetricGroupElement<N>>& right) {
+    if (!arePermutationSetsEqual(left, right)) {
+        throw TestException("Permutation sets were expected to be equal: " + listOfPermutationsToString(left) + " != " + listOfPermutationsToString(right));
     }
 }
 
