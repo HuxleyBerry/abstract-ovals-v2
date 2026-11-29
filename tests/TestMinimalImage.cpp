@@ -3,6 +3,7 @@
 #include "../SymmetricGroupUtils.h"
 #include "../orderly/MinimalImage.h"
 #include "../orderly/MinimalImageUtils.h"
+#include "../computational-group-theory/FindGeneratedElements.h"
 #include <string>
 #include <sstream>
 #include <algorithm>
@@ -212,8 +213,14 @@ void TestGetInvolutionStabiliserGenerators() {
     for (auto& el : gen2) {
         assertStabilizerMembership(el, inv2);
     }
+    
 }
 
 void TestGetInvolutionStabiliserGeneratorsGeneratesCorrectSet() {
-
+    SymmetricGroupElement inv1 = SymmetricGroupElement<6>("(0,1)(2,3)(4,5)");
+    SymmetricGroupElement inv2 = SymmetricGroupElement<6>("(2,4)(1,5)");
+    SymmetricGroupElement inv3 = SymmetricGroupElement<11>("(0,1)(2,3)(4,5)(6,7)(8,9)");
+    assertListOfPermutationsEqual(findGeneratedElements(getGeneratorsOfInvolutionStabilizer(inv1)), getInvolutionStabilizer(inv1));
+    assertListOfPermutationsEqual(findGeneratedElements(getGeneratorsOfInvolutionStabilizer(inv2)), getInvolutionStabilizer(inv2));
+    assertListOfPermutationsEqual(findGeneratedElements(getGeneratorsOfInvolutionStabilizer(inv3)), getInvolutionStabilizer(inv3));
 }
