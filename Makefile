@@ -22,10 +22,15 @@ TEST_SOURCES := \
 	$(SHARED_SOURCES) \
 	$(wildcard tests/*.cpp)
 
+BENCHMARK_SOURCES := \
+	$(SHARED_SOURCES) \
+	benchmarking/minimal-image-benchmark.cpp
+
 PROGRAM_OBJECTS := $(PROGRAM_SOURCES:.cpp=.o)
 TEST_OBJECTS := $(TEST_SOURCES:.cpp=.o)
+BENCHMARK_OBJECTS := $(BENCHMARK_SOURCES:.cpp=.o)
 
-all: program tests
+all: program tests benchmark
 
 tests: run-tests
 
@@ -33,6 +38,9 @@ program: $(PROGRAM_OBJECTS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 run-tests: $(TEST_OBJECTS)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
+benchmark: $(BENCHMARK_OBJECTS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 %.o: %.cpp
