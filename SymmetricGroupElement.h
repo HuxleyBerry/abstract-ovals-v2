@@ -66,6 +66,9 @@ public:
                 if (currentNum >= N) {
                     throw std::invalid_argument("Permutations should not involve numbers above " + std::to_string(N - 1));
                 }
+                if (currentNum < 0) {
+                    throw std::invalid_argument("Permutations should not involve numbers below 0");
+                }
                 if (pointAppearsInString[currentNum]) {
                     throw std::invalid_argument("Number '" + currentNumString + "' appears more than once in permutation");
                 }
@@ -182,6 +185,13 @@ public:
             }
         }
         return count;
+    }
+
+    bool isIdentity() const {
+        for (size_t i = 0; i < m_image.size(); ++i) {
+            if (m_image[i] != i) return false;
+        }
+        return true;
     }
 
     const std::array<size_t, N>& getInternalArray() const {

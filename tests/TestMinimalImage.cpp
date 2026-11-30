@@ -224,3 +224,16 @@ void TestGetInvolutionStabiliserGeneratorsGeneratesCorrectSet() {
     assertListOfPermutationsEqual(findGeneratedElements(getGeneratorsOfInvolutionStabilizer(inv2)), getInvolutionStabilizer(inv2));
     assertListOfPermutationsEqual(findGeneratedElements(getGeneratorsOfInvolutionStabilizer(inv3)), getInvolutionStabilizer(inv3));
 }
+
+void TestGetInvolutionStabiliserGeneratorsFromOvergroupGenerators() {
+    SymmetricGroupElement inv1 = SymmetricGroupElement<11>("(0,1)(2,3)(4,5)(6,7)(8,9)");
+    SymmetricGroupElement inv2 = SymmetricGroupElement<11>("(0,4)(2,9)(3,6)(5,7)(8,1)");
+    std::vector<SymmetricGroupElement<11>> stabilizingFirstGenerators = getGeneratorsOfInvolutionStabilizer(inv1);
+    std::vector<SymmetricGroupElement<11>> stabilizingBothGenerators = findGeneratorsForStabilizer(stabilizingFirstGenerators, inv2);
+    assertListOfPermutationsEqual(findGeneratedElements(stabilizingBothGenerators), getInvolutionStabilizerGivenGroup(inv2, findGeneratedElements(stabilizingFirstGenerators)));
+
+    SymmetricGroupElement verySimilarToInv1 = SymmetricGroupElement<11>("(10,1)(2,3)(4,5)(6,7)(8,9)");
+    std::vector<SymmetricGroupElement<11>> stabilizingBothGenerators2 = findGeneratorsForStabilizer(stabilizingFirstGenerators, verySimilarToInv1);
+    assertListOfPermutationsEqual(findGeneratedElements(stabilizingBothGenerators2), getInvolutionStabilizerGivenGroup(verySimilarToInv1, findGeneratedElements(stabilizingFirstGenerators)));
+
+}
