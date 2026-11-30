@@ -44,7 +44,7 @@ void benchmarkMinimalImageChecker() {
     std::vector<std::vector<SymmetricGroupElement<11>>> listOflistsOfInvolutions = getMultiplePseudoRandomListsOfInvolutions();
     auto start = std::chrono::steady_clock::now();
     for (const std::vector<SymmetricGroupElement<11>>& list: listOflistsOfInvolutions) {
-        isSetOfInvolutionsMinimal<11>(list);
+        isSetOfInvolutionsMinimal_V2<11>(list, 1);
     }
     auto end = std::chrono::steady_clock::now();
     auto elapsed = end - start;

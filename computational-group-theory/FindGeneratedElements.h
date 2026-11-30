@@ -72,7 +72,7 @@ std::vector<SymmetricGroupElement<N>> findGeneratorsForStabilizer(const std::vec
     // we are dealing with
     std::unordered_map<SymmetricGroupElement<N>, SymmetricGroupElement<N>, PermutationHasher<N>> orbitElementToTransversal;
     orbitElementToTransversal.insert({toStabilize, SymmetricGroupElement<N>()});
-    breadthFirstSearchWithGenerators<N>(overgroupGenerators, toStabilize, GroupAction::Conjugation, [&](const SymmetricGroupElement<N>& perm, const SymmetricGroupElement<N>& generatorUsed, const SymmetricGroupElement<N>& prevPerm) {
+    breadthFirstSearchWithGenerators<N>(overgroupGenerators, toStabilize, GroupAction::Conjugation, [&orbitElementToTransversal](const SymmetricGroupElement<N>& perm, const SymmetricGroupElement<N>& generatorUsed, const SymmetricGroupElement<N>& prevPerm) {
         // a ^ (hg) = (a^g)^h
         orbitElementToTransversal.insert({perm, generatorUsed * orbitElementToTransversal.at(prevPerm)});
     });
